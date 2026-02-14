@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 Mi Amor Eterno 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;600&family=Playfair+Display:wght@400;700;900&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --rose-50: #fef7fb;
+            --rose-100: #fde9f4;
+            --rose-200: #fcd4e9;
+            --rose-300: #fab8db;
+            --rose-400: #f78ec8;
+            --rose-500: #f05bb4;
+            --rose-600: #e63ba0;
+            --rose-700: #c72780;
+            --rose-800: #a31d69;
+            --rose-900: #881a5a;
+            --gold: #ffd700;
+            --cream: #fffef9;
+            --hello-kitty-pink: #ff69b4;
+            --hello-kitty-light: #ffb6d9;
+            --hello-kitty-bow: #ff1493;
+        }
+
+        body {
+            font-family: 'Crimson Pro', serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 50%, #f48fb1 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Decoración Hello Kitty */
+        body::before {
+            content: '🎀';
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            font-size: 60px;
+            opacity: 0.3;
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        body::after {
+            content: '🎀';
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            font-size: 60px;
+            opacity: 0.3;
+            animation: float 4s ease-in-out infinite;
+            animation-delay: 2s;
+            z-index: 1;
+        }
+
+        /* Fondo animado con corazones flotantes */
+        .hearts-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            animation: float-up 8s infinite ease-in;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Partículas de luz */
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: sparkle 2s infinite;
+            box-shadow: 0 0 10px var(--gold);
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Contenedor principal */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+        }
+
+        /* Pantalla inicial */
+        .start-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+            animation: fadeIn 1s ease-in;
+        }
+
+        .start-screen h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            background: linear-gradient(135deg, #d81b60, #f06292, #ec407a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 30px;
+            animation: glow 3s ease-in-out infinite;
+            text-shadow: 0 0 40px rgba(255, 105, 180, 0.3);
+        }
+
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.2); }
+        }
+
+        .start-screen p {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--rose-700);
+            margin-bottom: 50px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .start-instruction {
+            font-size: 1.2rem;
+            color: var(--rose-500);
+            padding: 15px 30px;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 50px;
+            border: 2px solid var(--rose-200);
+            animation: bounce 1.5s ease-in-out infinite;
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        /* Contenido principal */
+        .main-content {
+            display: none;
+            animation: slideIn 1s ease-out;
+            width: 100%;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-content.active {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        /* Carta de amor */
+        .love-letter {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 241, 242, 0.95));
+            border-radius: 30px;
+            padding: 40px 50px;
+            margin-bottom: 0;
+            box-shadow: 
+                0 20px 60px rgba(255, 105, 180, 0.2),
+                0 0 0 1px rgba(255, 105, 180, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        @media (max-width: 768px) {
+            .love-letter {
+                padding: 30px 25px;
+                border-radius: 20px;
+            }
+        }
+
+        .letter-header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .letter-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            color: var(--rose-700);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .letter-names {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.3rem, 3vw, 2rem);
+            color: var(--rose-500);
+            margin: 10px 0;
+        }
+
+        .letter-names .from {
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .letter-names .to {
+            display: block;
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 700;
+            color: var(--rose-600);
+            text-shadow: 0 2px 10px rgba(244, 63, 94, 0.2);
+        }
+
+        .divider {
+            width: 80px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rose-400), transparent);
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '🎀';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+        }
+
+        .divider::before { left: -25px; }
+        .divider::after { right: -25px; }
+
+        /* Pregunta principal */
+        .question-box {
+            text-align: center;
+            margin: 30px 0;
+            padding: 35px 30px;
+            background: linear-gradient(135deg, rgba(255, 228, 230, 0.6), rgba(254, 205, 211, 0.6));
+            border-radius: 20px;
+            border: 3px solid var(--rose-300);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .question-box {
+                padding: 30px 20px;
+                margin: 20px 0;
+            }
+        }
+
+        .question-box::before,
+        .question-box::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 35px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .question-box::before,
+            .question-box::after {
+                font-size: 28px;
+            }
+        }
+
+        .question-box::before {
+            top: -18px;
+            left: -18px;
+        }
+
+        .question-box::after {
+            bottom: -18px;
+            right: -18px;
+        }
+
+        @media (max-width: 768px) {
+            .question-box::before {
+                top: -14px;
+                left: -14px;
+            }
+            
+            .question-box::after {
+                bottom: -14px;
+                right: -14px;
+            }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            50% { transform: scale(1); }
+        }
+
+        .question-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+            color: var(--rose-700);
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        /* Botones */
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            padding: 18px 45px;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, var(--hello-kitty-pink), var(--hello-kitty-bow));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.6);
+        }
+
+        .btn-yes::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn-yes:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-no {
+            background: transparent;
+            color: var(--rose-600);
+            border: 3px solid var(--rose-400);
+            transition: all 0.3s ease;
+            transform-origin: center;
+        }
+
+        .btn-no:hover {
+            transform: translate(var(--move-x, 0), var(--move-y, 0)) scale(var(--scale, 1));
+        }
+
+        /* Mensaje final */
+        .final-message {
+            display: none;
+            text-align: center;
+            animation: celebrate 1s ease-out;
+        }
+
+        @keyframes celebrate {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .final-message.active {
+            display: block;
+        }
+
+        .celebration-box {
+            background: linear-gradient(135deg, rgba(255, 228, 230, 0.6), rgba(254, 205, 211, 0.6));
+            border-radius: 30px;
+            padding: 70px 50px;
+            margin: 40px 0;
+            border: 3px solid var(--rose-300);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            .celebration-box {
+                padding: 50px 30px;
+                border-radius: 20px;
+            }
+        }
+
+        .celebration-box::before,
+        .celebration-box::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 40px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @media (max-width: 768px) {
+            .celebration-box::before,
+            .celebration-box::after {
+                font-size: 30px;
+            }
+        }
+
+        .celebration-box::before {
+            top: -20px;
+            left: -20px;
+        }
+
+        .celebration-box::after {
+            bottom: -20px;
+            right: -20px;
+        }
+
+        @media (max-width: 768px) {
+            .celebration-box::before {
+                top: -15px;
+                left: -15px;
+            }
+            
+            .celebration-box::after {
+                bottom: -15px;
+                right: -15px;
+            }
+        }
+
+        .celebration-box h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            color: var(--rose-700);
+            margin-bottom: 30px;
+            font-weight: 900;
+        }
+
+        .celebration-box p {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--rose-600);
+            line-height: 1.8;
+            margin: 20px 0;
+        }
+
+        /* Razones de amor */
+        .love-reasons {
+            margin: 50px 0;
+            position: relative;
+        }
+
+        .love-reasons::before,
+        .love-reasons::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 35px;
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .love-reasons::before {
+            top: 0;
+            left: 0;
+        }
+
+        .love-reasons::after {
+            top: 0;
+            right: 0;
+            animation-delay: 1.5s;
+        }
+
+        .love-reasons h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--rose-700);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 30px;
+            border-radius: 20px;
+            border: 2px solid var(--rose-200);
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+
+        .reason-card::before {
+            content: '🎀';
+            position: absolute;
+            top: -15px;
+            right: -15px;
+            font-size: 25px;
+            opacity: 0.8;
+        }
+
+        .reason-card:hover {
+            transform: translateY(-10px) rotate(2deg);
+            box-shadow: 0 15px 40px rgba(255, 105, 180, 0.3);
+            border-color: var(--rose-400);
+        }
+
+        .reason-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .reason-card:nth-child(even) .icon {
+            animation-delay: 1.5s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .reason-card h4 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: var(--rose-600);
+            margin-bottom: 10px;
+        }
+
+        .reason-card p {
+            font-size: 1rem;
+            color: var(--rose-700);
+            line-height: 1.6;
+        }
+
+        /* Timeline de recuerdos */
+        .memories-timeline {
+            margin: 60px 0;
+            position: relative;
+        }
+
+        .memories-timeline::before,
+        .memories-timeline::after {
+            content: '🎀';
+            position: absolute;
+            font-size: 35px;
+            opacity: 0.6;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .memories-timeline::before {
+            top: 0;
+            left: 0;
+        }
+
+        .memories-timeline::after {
+            top: 0;
+            right: 0;
+            animation-delay: 1.5s;
+        }
+
+        .memories-timeline h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.8rem, 4vw, 2.5rem);
+            color: var(--rose-700);
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, var(--rose-300), var(--rose-500), var(--rose-300));
+            transform: translateX(-50%);
+        }
+
+        .memory-item {
+            position: relative;
+            margin: 40px 0;
+            display: flex;
+            align-items: center;
+        }
+
+        .memory-item:nth-child(odd) {
+            flex-direction: row;
+        }
+
+        .memory-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .memory-content {
+            width: 45%;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 105, 180, 0.2);
+            border: 2px solid var(--rose-200);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .memory-content::before {
+            content: '🎀';
+            position: absolute;
+            top: -12px;
+            left: -12px;
+            font-size: 20px;
+            opacity: 0.8;
+        }
+
+        .memory-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.3);
+        }
+
+        .memory-date {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: var(--rose-500);
+            margin-bottom: 10px;
+        }
+
+        .memory-text {
+            font-size: 1.1rem;
+            color: var(--rose-700);
+            line-height: 1.6;
+        }
+
+        .memory-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background: var(--rose-500);
+            border-radius: 50%;
+            border: 4px solid var(--cream);
+            box-shadow: 0 0 0 4px var(--rose-300);
+            z-index: 5;
+            animation: dotPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes dotPulse {
+            0%, 100% {
+                box-shadow: 0 0 0 4px var(--rose-300);
+            }
+            50% {
+                box-shadow: 0 0 0 8px var(--rose-200);
+            }
+        }
+
+        /* Promesa final */
+        .final-promise {
+            background: linear-gradient(135deg, var(--rose-600), var(--rose-700));
+            color: white;
+            padding: 80px 50px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 60px 0;
+            box-shadow: 0 20px 60px rgba(190, 18, 60, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .final-promise {
+                padding: 50px 30px;
+                border-radius: 20px;
+            }
+        }
+
+        .final-promise::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        .final-promise::after {
+            content: '🎀';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            font-size: 50px;
+            animation: heartBeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .final-promise h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            margin-bottom: 25px;
+            position: relative;
+            z-index: 2;
+            font-weight: 700;
+        }
+
+        .final-promise p {
+            font-size: clamp(1.2rem, 3vw, 1.6rem);
+            line-height: 1.8;
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+        }
+
+        /* Efectos adicionales */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: var(--rose-400);
+            position: absolute;
+            animation: confetti-fall 3s linear;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .buttons-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 280px;
+                padding: 18px 40px;
+                font-size: 1.3rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .memory-item,
+            .memory-item:nth-child(even) {
+                flex-direction: row;
+                padding-left: 60px;
+            }
+
+            .memory-content {
+                width: 100%;
+            }
+
+            .memory-content::before {
+                font-size: 18px;
+                top: -10px;
+                left: -10px;
+            }
+
+            .memory-dot {
+                left: 20px;
+            }
+
+            .reasons-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .reason-card::before {
+                font-size: 20px;
+                top: -12px;
+                right: -12px;
+            }
+
+            .love-reasons::before,
+            .love-reasons::after {
+                font-size: 25px;
+            }
+
+            .memories-timeline::before,
+            .memories-timeline::after {
+                font-size: 25px;
+            }
+
+            .final-promise {
+                padding: 50px 30px;
+                border-radius: 20px;
+            }
+
+            .final-promise::after {
+                font-size: 35px;
+                top: -15px;
+                right: -15px;
+            }
+
+            .celebration-box h2 {
+                font-size: clamp(2rem, 6vw, 3rem);
+            }
+
+            .celebration-box p {
+                font-size: clamp(1.1rem, 3vw, 1.5rem);
+            }
+        }
+
+        @media (min-width: 769px) {
+            .question-box h3 {
+                font-size: 2.8rem;
+            }
+
+            .celebration-box h2 {
+                font-size: 3.5rem;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Fondo con corazones flotantes -->
+    <div class="hearts-background" id="heartsBackground"></div>
+
+    <div class="container">
+        <!-- Pantalla de inicio -->
+        <div class="start-screen" id="startScreen">
+            <h1>🎀 Para Ti 🎀</h1>
+            <p>Un mensaje especial te espera...</p>
+            <div class="start-instruction">✨ Presiona cualquier tecla para comenzar ✨</div>
+        </div>
+
+        <!-- Contenido principal -->
+        <div class="main-content" id="mainContent">
+            <div class="love-letter">
+                <div class="letter-header">
+                    <h2>💖 Mi Carta de Amor 💖</h2>
+                    <div class="letter-names">
+                        <span class="from">De: <strong id="fromName">Tu Amor</strong></span>
+                        <span class="to">Para: <strong id="toName">Mi Vida</strong></span>
+                    </div>
+                </div>
+
+                <div class="divider"></div>
+
+                <!-- Pregunta -->
+                <div class="question-box" id="questionBox">
+                    <h3>¿Quieres ser mi Valentine?</h3>
+                    <div class="buttons-container">
+                        <button class="btn btn-yes" id="btnYes">Sí, por supuesto! 💕</button>
+                        <button class="btn btn-no" id="btnNo">No</button>
+                    </div>
+                </div>
+
+                <!-- Mensaje final -->
+                <div class="final-message" id="finalMessage">
+                    <div class="celebration-box">
+                        <h2>¡Gracias por aceptar! 💖✨</h2>
+                        <p>Eres la razón por la que mi corazón late con más fuerza cada día.</p>
+                        <p>Contigo he encontrado el amor verdadero, ese que trasciende el tiempo y el espacio.</p>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn btn-yes" id="btnStart">Siguiente</button>
+                        </div>
+                    </div>
+
+                    <!-- Razones por las que te amo -->
+                    <div class="love-reasons" id="loveReasons" style="display: none;">
+                        <h3>Por qué te amo infinitamente</h3>
+                        <div class="reasons-grid">
+                            <div class="reason-card">
+                                <span class="icon">😊</span>
+                                <h4>Tu Sonrisa</h4>
+                                <p>Ilumina mis días y hace que todo valga la pena</p>
+                            </div>
+                            <div class="reason-card">
+                                <span class="icon">🍑</span>
+                                <h4>Tu Cu...erpo</h4>
+                                <p>Y especialmente tus nalgas, me gustan mucho</p>
+                            </div>
+                            <div class="reason-card">
+                                <span class="icon">🌟</span>
+                                <h4>Tu Forma de Ser</h4>
+                                <p>Eres auténtica y eso me encanta de ti</p>
+                            </div>
+                            <div class="reason-card">
+                                <span class="icon">✨</span>
+                                <h4>Cómo Me Haces Sentir</h4>
+                                <p>Me haces sentir especial en cada momento</p>
+                            </div>
+                            <div class="reason-card">
+                                <span class="icon">💋</span>
+                                <h4>Tus Besos</h4>
+                                <p>Cada uno es especial y me deja queriendo más (y no solo un beso)</p>
+                            </div>
+                            <div class="reason-card">
+                                <span class="icon">🔌</span>
+                                <h4>Nuestra Conexión</h4>
+                                <p>Podemos ser nosotros mismos sin filtros</p>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn btn-yes" id="btnNext1">Siguiente</button>
+                        </div>
+                    </div>
+
+                    <!-- Timeline de recuerdos -->
+                    <div class="memories-timeline" id="memoriesTimeline" style="display: none;">
+                        <h3>Nuestros Momentos Mágicos</h3>
+                        <div class="timeline">
+                            <div class="memory-item">
+                                <div class="memory-content">
+                                    <div class="memory-date">El Primer Momento</div>
+                                    <div class="memory-text">Cuando agarré valentía y subí al curso para verte bien</div>
+                                </div>
+                                <div class="memory-dot"></div>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-content">
+                                    <div class="memory-date">Nuestra Primera Cita</div>
+                                    <div class="memory-text">Aunque me hayas dejado elegir el helado solito y lo hice como para que nos cortaran una pierna después de comerlo</div>
+                                </div>
+                                <div class="memory-dot"></div>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-content">
+                                    <div class="memory-date">El Primer "Te Amo"</div>
+                                    <div class="memory-text">Que fue involuntario, aun así fue correspondido con un "yo también"</div>
+                                </div>
+                                <div class="memory-dot"></div>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-content">
+                                    <div class="memory-date">Cada Día Juntos</div>
+                                    <div class="memory-text">Cada momento a tu lado es un regalo que atesoro en mi corazón</div>
+                                </div>
+                                <div class="memory-dot"></div>
+                            </div>
+                            <div class="memory-item">
+                                <div class="memory-content">
+                                    <div class="memory-date">Nuestro Futuro</div>
+                                    <div class="memory-text">Quiero seguir creando memorias contigo por el resto de mi vida</div>
+                                </div>
+                                <div class="memory-dot"></div>
+                            </div>
+                        </div>
+                        <div style="text-align: center; margin-top: 40px;">
+                            <button class="btn btn-yes" id="btnNext2">Siguiente</button>
+                        </div>
+                    </div>
+
+                    <!-- Promesa final -->
+                    <div class="final-promise" id="finalPromise" style="display: none;">
+                        <h3>Mi Promesa Eterna</h3>
+                        <p>
+                            Prometo amarte en cada amanecer y en cada anochecer. 
+                            Prometo ser tu refugio en las tormentas y tu compañero en las aventuras.
+                            Prometo cuidar de ti, valorarte y hacerte feliz cada día de nuestras vidas.
+                            Porque tú eres mi presente y mi futuro, mi hogar y mi destino.
+                        </p>
+                        <p style="margin-top: 30px; font-size: 2rem;">
+                            ¡Te amo infinitamente! ♥️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Obtener parámetros de la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const fromName = urlParams.get('from') || 'Juan Flores';
+        const toName = urlParams.get('to') || 'Mi futura esposa, Denisse Pico';
+
+        // Actualizar nombres
+        document.getElementById('fromName').textContent = fromName.replace(/-/g, ' ');
+        document.getElementById('toName').textContent = toName.replace(/-/g, ' ');
+
+        // Elementos
+        const startScreen = document.getElementById('startScreen');
+        const mainContent = document.getElementById('mainContent');
+        const questionBox = document.getElementById('questionBox');
+        const finalMessage = document.getElementById('finalMessage');
+        const btnYes = document.getElementById('btnYes');
+        const btnNo = document.getElementById('btnNo');
+
+        // Crear corazones flotantes con tema Hello Kitty
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💝', '💞', '❤️', '💓', '💘', '🎀', '🌸', '🎀'];
+            const heartsContainer = document.getElementById('heartsBackground');
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                heartsContainer.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 8000);
+            }, 300);
+        }
+
+        // Crear partículas de luz
+        function createSparkles() {
+            const container = document.querySelector('.container');
+            setInterval(() => {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(sparkle);
+
+                setTimeout(() => sparkle.remove(), 2000);
+            }, 500);
+        }
+
+        // Iniciar pantalla
+        document.addEventListener('keypress', () => {
+            if (startScreen.style.display !== 'none') {
+                startScreen.style.display = 'none';
+                mainContent.classList.add('active');
+                createFloatingHearts();
+                createSparkles();
+            }
+        });
+
+        // Click en cualquier parte de la pantalla inicial
+        startScreen.addEventListener('click', () => {
+            startScreen.style.display = 'none';
+            mainContent.classList.add('active');
+            createFloatingHearts();
+            createSparkles();
+        });
+
+        // Botón NO - se mueve y se hace más pequeño hasta desaparecer
+        let noClickCount = 0;
+        let currentScale = 1;
+        
+        btnNo.addEventListener('mouseenter', () => {
+            if (currentScale > 0.05) {
+                const randomX = Math.random() * 200 - 100;
+                const randomY = Math.random() * 200 - 100;
+                
+                btnNo.style.setProperty('--move-x', randomX + 'px');
+                btnNo.style.setProperty('--move-y', randomY + 'px');
+                btnNo.style.setProperty('--scale', currentScale);
+            }
+        });
+
+        btnNo.addEventListener('click', (e) => {
+            e.stopPropagation();
+            noClickCount++;
+            currentScale = currentScale - 0.15;
+            
+            if (currentScale <= 0.05) {
+                btnNo.style.opacity = '0';
+                btnNo.style.transform = 'scale(0)';
+                btnNo.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    btnNo.style.display = 'none';
+                }, 300);
+            } else {
+                btnNo.style.transform = `scale(${currentScale})`;
+                
+                if (noClickCount === 1) {
+                    btnNo.textContent = '¿Estás segura? 😢';
+                } else if (noClickCount === 2) {
+                    btnNo.textContent = 'Por favor di que sí 🥺';
+                } else if (noClickCount === 3) {
+                    btnNo.textContent = 'No me hagas esto 💔';
+                } else if (noClickCount === 4) {
+                    btnNo.textContent = 'Mejor di que sí 💕';
+                } else {
+                    btnNo.textContent = 'No...';
+                }
+            }
+        });
+
+        // Botón SÍ - Mostrar mensaje de aceptación
+        btnYes.addEventListener('click', () => {
+            createConfetti();
+            questionBox.classList.add('hidden');
+            finalMessage.classList.add('active');
+            
+            setTimeout(() => createConfetti(), 500);
+            setTimeout(() => createConfetti(), 1000);
+        });
+
+        // Botón Start - Ir a la primera sección (Razones)
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'btnStart') {
+                document.querySelector('.celebration-box').style.display = 'none';
+                document.getElementById('loveReasons').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Botón Siguiente 1 - Ir a Momentos Mágicos
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'btnNext1') {
+                document.getElementById('loveReasons').style.display = 'none';
+                document.getElementById('memoriesTimeline').style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Botón Siguiente 2 - Ir a Promesa Final
+        document.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'btnNext2') {
+                document.getElementById('memoriesTimeline').style.display = 'none';
+                document.getElementById('finalPromise').style.display = 'block';
+                createConfetti();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Crear confetti con tema Hello Kitty
+        function createConfetti() {
+            const colors = ['#ff69b4', '#ffb6d9', '#fcd4e9', '#ffd700', '#ff1493'];
+            const shapes = ['💕', '💖', '✨', '💝', '🌟', '🎀', '🌸'];
+            
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    
+                    if (Math.random() > 0.5) {
+                        confetti.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                        confetti.style.background = 'transparent';
+                        confetti.style.fontSize = '20px';
+                    } else {
+                        confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                    }
+                    
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.top = '-20px';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+                    
+                    document.body.appendChild(confetti);
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 30);
+            }
+        }
+    </script>
+</body>
+</html>
